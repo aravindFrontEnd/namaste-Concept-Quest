@@ -6,6 +6,9 @@ The app is built for learners who find long technical explanations hard to retai
 
 The current module focuses on short polling.
 
+<img width="1355" height="848" alt="image" src="https://github.com/user-attachments/assets/d612cd56-0e3a-43b0-b61f-af99bd0af99c" />
+
+
 ## Purpose
 
 Learning platforms often lose attention after a video, article, or long lesson. Protocol Arcade adds a lightweight game section after each topic so the learner can immediately practice the idea.
@@ -19,6 +22,9 @@ The goal is simple:
 - Keep learners engaged even when they are offline.
 
 For example, after a lesson on polling, the learner can play a short scenario where a food delivery app, checkout page, video upload screen, or notification system needs to keep checking for status updates.
+
+<img width="1728" height="868" alt="image" src="https://github.com/user-attachments/assets/bae7094c-508b-47fe-a57d-750b3bc8036a" />
+
 
 ## Offline Learning Use Case
 
@@ -35,6 +41,8 @@ When the learner comes back online, the app can sync:
 - concepts that need revision
 
 This makes the learning experience useful even between online sessions.
+<img width="1728" height="870" alt="image" src="https://github.com/user-attachments/assets/07c15ee1-b2f3-4116-aded-5bd49ed0e812" />
+
 
 ## Current Learning Module
 
@@ -44,6 +52,9 @@ This makes the learning experience useful even between online sessions.
 | Intermediate | Amazon Checkout | The checkout page checks payment status while confirmation is pending. |
 | Intermediate | YouTube Processing | The upload page checks whether video processing is complete. |
 | Advanced | GitHub Notifications | The app checks for new notifications and handles efficient polling behavior. |
+
+<img width="1728" height="864" alt="image" src="https://github.com/user-attachments/assets/f79139dc-9247-4585-b6c9-e61a3a5e2d38" />
+
 
 ## Game Loop
 
