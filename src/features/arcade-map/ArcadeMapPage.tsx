@@ -3,8 +3,8 @@ import { arcades } from "./arcades";
 
 export function ArcadeMapPage() {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10 lg:px-6">
-      <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <section className="arcade-map-page mx-auto max-w-5xl px-4 py-10 lg:px-6">
+      <div className="arcade-map-hero mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="text-sm font-semibold uppercase text-cyan-200">Lessons</p>
           <h1 className="mt-2 text-4xl font-black text-white">
@@ -24,7 +24,7 @@ export function ArcadeMapPage() {
           <Link
             key={arcade.id}
             to={arcade.route}
-            className="panel relative rounded-lg p-6 transition hover:-translate-y-1 hover:border-cyan-300/60"
+            className="arcade-card panel relative rounded-lg p-6 transition hover:-translate-y-1 hover:border-cyan-300/60"
             aria-label={`${arcade.title}, ${arcade.steps} guided decisions`}
           >
             <div className="mb-4 flex items-center justify-between">

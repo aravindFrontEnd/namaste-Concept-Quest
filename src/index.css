@@ -1585,53 +1585,539 @@ select:focus-visible {
 }
 
 @media (max-width: 980px) {
+  .app-shell-header {
+    position: static;
+  }
+
+  .app-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .app-brand {
+    min-width: 0;
+  }
+
+  .app-brand > span:first-child {
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: 0 0 auto;
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-copy span:first-child {
+    overflow: hidden;
+    max-width: 11rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-copy span:last-child {
+    display: none;
+  }
+
+  .primary-nav {
+    display: flex !important;
+    grid-column: 1 / -1;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+
+  .primary-nav a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .settings-toggle {
+    justify-self: end;
+    min-height: 40px;
+    padding: 0.55rem;
+  }
+
+  .settings-toggle span {
+    display: none;
+  }
+
   .delivery-game {
     grid-template-columns: 1fr;
+    min-height: 100svh;
   }
 
   .delivery-rail {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    overflow-x: auto;
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.55rem 0.65rem;
   }
 
   .delivery-hud {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .delivery-stage {
+    min-height: auto;
+    padding: 0.7rem;
+  }
+
+  .delivery-hud .codex-mark {
+    display: none;
+  }
+
+  .delivery-hud > div:nth-child(2) {
+    min-width: 0;
+  }
+
+  .delivery-hud strong {
+    overflow: hidden;
+    font-size: 1.12rem;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hud-step {
+    align-self: center;
+    border: 3px solid #ffffff;
+    border-radius: 999px;
+    background: #84cc16;
+    padding: 0.45rem 0.65rem;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 1000;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.28);
+  }
+
+  .delivery-board {
+    display: grid;
+    min-height: auto;
+    gap: 0.85rem;
+    overflow: visible;
+    border-width: 3px;
+    border-radius: 22px;
+    padding: 0.75rem;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1.8px),
+      linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #7c3aed 100%);
+    background-size: 24px 24px, 100% 100%;
+  }
+
+  .swiggy-badge,
+  .decision-card,
+  .feedback-bubble,
+  .scene-card,
+  .human,
+  .delivery-progress {
+    position: relative;
+    inset: auto;
+    right: auto;
+    bottom: auto;
+    left: auto !important;
+    top: auto;
+  }
+
+  .swiggy-badge {
+    z-index: 1;
+    order: 1;
+    width: 92px;
+    height: 56px;
+    border-width: 3px;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
+  }
+
+  .decision-card {
+    z-index: 3;
+    order: 2;
+    width: auto;
+    gap: 0.7rem;
+    border-width: 4px;
+    border-radius: 22px;
+    padding: 0.9rem;
+    box-shadow: 0 6px 0 rgba(15, 23, 42, 0.25);
+  }
+
+  .decision-card > strong {
+    font-size: 1.22rem;
+  }
+
+  .yes-no {
+    gap: 0.6rem;
+  }
+
+  .yes-no button {
+    min-height: 58px;
+    border-width: 4px;
+    border-radius: 18px;
+    font-size: 1.12rem;
+  }
+
+  .feedback-bubble {
+    z-index: 4;
+    order: 3;
+    width: auto;
+    max-height: none;
+    border-width: 4px;
+    border-radius: 20px;
+    padding: 0.9rem;
+    box-shadow: 0 6px 0 rgba(15, 23, 42, 0.25);
+  }
+
+  .feedback-bubble strong {
+    font-size: 1.12rem;
+  }
+
+  .feedback-bubble p {
+    font-size: 0.94rem;
+  }
+
+  .code-reveal {
+    border-width: 2px;
+    border-radius: 14px;
+    padding: 0.65rem;
+  }
+
+  .code-reveal pre {
+    max-width: calc(100vw - 3.8rem);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .scene-card {
+    z-index: 1;
+    order: 4;
+    justify-self: end;
+    width: min(44vw, 190px);
+    min-height: 250px;
+    opacity: 1;
+    border-width: 5px;
+    border-radius: 24px;
+    padding: 0.75rem;
+    box-shadow: 0 9px 0 rgba(15, 23, 42, 0.24);
+  }
+
+  .scene-brand {
+    margin-top: 0.6rem;
+  }
+
+  .scene-brand img {
+    width: 70px;
+    height: 40px;
+  }
+
+  .scene-card p {
+    margin-top: 1.1rem;
+    font-size: 0.68rem;
+  }
+
+  .scene-card h2 {
+    font-size: 1.18rem;
+  }
+
+  .computer-scene {
+    width: min(58vw, 260px);
+    min-height: 210px;
+  }
+
+  .monitor-frame {
+    min-height: 170px;
+    border-width: 5px;
+    border-radius: 18px;
+    padding: 0.75rem;
+  }
+
+  .server-scene {
+    width: min(48vw, 210px);
+    min-height: 255px;
+  }
+
+  .human {
+    z-index: 2;
+    order: 5;
+    align-self: end;
+    width: clamp(112px, 32vw, 150px);
+    margin-top: -7.2rem;
+    margin-left: 0.2rem;
   }
 
   .avatar-controls {
-    right: auto;
-    bottom: -3.1rem;
-    left: 50%;
-    justify-content: stretch;
-    transform: translateX(-50%);
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    width: min(76vw, 260px);
+    margin-top: 0.45rem;
+    transform: none;
+    white-space: normal;
   }
 
   .avatar-controls button {
-    flex: 1;
-    justify-content: center;
+    min-height: 42px;
+    border-width: 3px;
+    border-radius: 14px;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.92rem;
+  }
+
+  .delivery-progress {
+    z-index: 1;
+    order: 6;
+    height: 42px;
+    margin-top: 0.1rem;
+    border-width: 3px;
+    padding: 0.35rem;
+  }
+
+  .delivery-progress-fill {
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0.35rem;
+  }
+
+  .delivery-progress span {
+    width: 18px;
+    height: 18px;
+    border-width: 3px;
+  }
+
+  .delivery-footer {
+    padding: 0.7rem 0.15rem 0.2rem;
+  }
+
+  .delivery-footer strong {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+
+  .complete-panel {
+    position: fixed;
+    width: min(92vw, 420px);
+    border-width: 4px;
+    border-radius: 22px;
+    padding: 1rem;
   }
 
   .rail-dots {
     display: flex;
     margin-top: 0;
   }
+}
+
+@media (max-width: 560px) {
+  .app-header-inner {
+    gap: 0.6rem;
+    padding: 0.65rem;
+  }
+
+  .brand-copy span:first-child {
+    max-width: 9.5rem;
+    font-size: 0.92rem;
+  }
+
+  .primary-nav a {
+    gap: 0.4rem;
+    padding: 0.5rem 0.62rem;
+    font-size: 0.78rem;
+  }
+
+  .arcade-map-page {
+    overflow: hidden;
+    padding: 1.4rem 1rem 2.5rem;
+  }
+
+  .arcade-map-hero {
+    margin-bottom: 1.35rem;
+  }
+
+  .arcade-map-hero h1 {
+    max-width: 100%;
+    font-size: 2.4rem;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .arcade-map-hero p:last-child {
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .arcade-map-hero > div:last-child {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .arcade-card {
+    padding: 1.1rem;
+  }
+
+  .arcade-card h2 {
+    font-size: 1.55rem;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .arcade-card p {
+    overflow-wrap: anywhere;
+  }
+
+  .delivery-rail .rail-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rail-dots {
+    gap: 0.35rem;
+  }
+
+  .rail-dots button {
+    width: 12px;
+    height: 12px;
+  }
+
+  .delivery-stage {
+    padding: 0.55rem;
+  }
+
+  .delivery-hud {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .delivery-hud p {
+    font-size: 0.7rem;
+  }
+
+  .delivery-hud strong {
+    font-size: 1rem;
+  }
+
+  .hud-step {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .delivery-board {
+    gap: 0.7rem;
+    border-radius: 18px;
+    padding: 0.6rem;
+  }
 
   .decision-card {
-    top: 5.5rem;
-    width: auto;
-    right: 1rem;
-    left: 1rem;
+    gap: 0.6rem;
+    border-radius: 18px;
+    padding: 0.75rem;
+  }
+
+  .decision-card > span {
+    font-size: 0.74rem;
+  }
+
+  .decision-card > strong {
+    font-size: 1.02rem;
+  }
+
+  .yes-no button {
+    min-height: 50px;
+    font-size: 1rem;
   }
 
   .feedback-bubble {
-    top: 18rem;
-    right: 1rem;
-    left: 1rem;
-    width: auto;
+    padding: 0.75rem;
   }
 
   .scene-card {
-    opacity: 0.45;
+    width: min(46vw, 166px);
+    min-height: 220px;
+  }
+
+  .cart-scene svg,
+  .computer-scene svg,
+  .server-scene svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .human {
+    width: 116px;
+    margin-top: -6.8rem;
+  }
+
+  .avatar-controls {
+    width: min(82vw, 230px);
+  }
+
+  .avatar-controls button {
+    min-height: 40px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .primary-nav {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .primary-nav a {
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 0.55rem;
+    font-size: 0;
+  }
+
+  .primary-nav a svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .arcade-map-hero h1 {
+    font-size: 1.86rem;
+  }
+
+  .arcade-card h2 {
+    font-size: 1.22rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-copy span:first-child {
+    max-width: 7.5rem;
+  }
+
+  .arcade-map-hero h1 {
+    font-size: 1.66rem;
+  }
+
+  .arcade-map-hero p:last-child {
+    font-size: 0.92rem;
+  }
+
+  .arcade-card h2 {
+    font-size: 1.12rem;
+  }
+
+  .decision-card > strong {
+    font-size: 0.96rem;
+  }
+
+  .scene-card {
+    width: min(45vw, 150px);
   }
 }
